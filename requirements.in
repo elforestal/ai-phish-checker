@@ -1,0 +1,25 @@
+# Runtime dependencies. Compile with:
+#   pip-compile --generate-hashes --allow-unsafe -o requirements.txt requirements.in
+# Install with:
+#   pip install --require-hashes -r requirements.txt
+
+# Link extraction (kept from the n8n template; pinned exactly)
+ioc-finder==9.4.1
+
+# Claude agent (official Anthropic library)
+anthropic
+
+# Web app
+fastapi
+uvicorn
+jinja2
+python-multipart
+
+# Outbound HTTP to Web Risk, RDAP, urlscan.io, Turnstile
+httpx
+
+# Settings from environment variables (.env locally)
+pydantic-settings
+
+# Rate-limit and daily-cap counters in production
+google-cloud-firestore

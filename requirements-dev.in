@@ -1,0 +1,9 @@
+# Test and tooling dependencies (never installed in the production image).
+# Compile with:
+#   pip-compile --generate-hashes --allow-unsafe -o requirements-dev.txt requirements-dev.in
+-c requirements.txt
+
+pytest
+respx
+pip-audit
+pip-tools
