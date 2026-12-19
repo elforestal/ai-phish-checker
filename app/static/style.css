@@ -1,0 +1,64 @@
+:root {
+  --ink: #1d2733;
+  --muted: #5a6675;
+  --line: #d7dde4;
+  --bg: #f6f8fa;
+  --accent: #1f5f99;
+  --red: #a4262c;
+  --amber: #8a5a00;
+  --green: #2d6a3e;
+  --grey: #4b5563;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+header.site, footer.site, main { max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem; }
+header.site { display: flex; gap: 0.75rem; align-items: baseline; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+.owner { color: var(--muted); font-size: 0.9rem; }
+footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; margin-top: 2rem; }
+a { color: var(--accent); }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 1.75rem; }
+.lead { font-size: 1.05rem; }
+.check-form label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+.hint, .note { color: var(--muted); font-size: 0.9rem; }
+.opt-in { display: flex; gap: 0.5rem; align-items: flex-start; margin: 1rem 0; }
+.opt-in label { font-weight: normal; }
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.banner { background: #fff4d6; border: 1px solid #e7c66b; padding: 0.6rem 0.8rem; border-radius: 6px; }
+.verdict { border-left: 6px solid var(--grey); background: #fff; padding: 0.5rem 1rem; border-radius: 6px; }
+.verdict h1 { margin: 0.3rem 0; }
+.verdict-likely_phishing { border-color: var(--red); }
+.verdict-suspicious { border-color: var(--amber); }
+.verdict-no_known_threats_found { border-color: var(--green); }
+.verdict-could_not_check { border-color: var(--grey); }
+table.links { width: 100%; border-collapse: collapse; background: #fff; }
+table.links th, table.links td { border: 1px solid var(--line); padding: 0.4rem 0.5rem; vertical-align: top; text-align: left; }
+table.links code { word-break: break-all; }
+ul.notes { margin: 0; padding-left: 1.1rem; }
+.tag { display: inline-block; font-size: 0.8rem; font-weight: 700; background: var(--line); border-radius: 4px; padding: 0 0.35rem; }
+.advisory { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 0.5rem; }
+.incomplete { background: #fff; border: 1px dashed var(--grey); border-radius: 6px; padding: 0.25rem 1rem; }

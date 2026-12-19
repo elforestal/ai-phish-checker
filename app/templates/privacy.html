@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Privacy notice{% endblock %}
+{% block content %}
+<h1>Privacy notice</h1>
+<p>This notice covers the {{ w.PRODUCT }} tool. It explains what happens to what you paste.</p>
+
+<h2>We don't store what you paste</h2>
+<p>Your message is used only to run your check, then discarded. We don't save it, and our logs
+record only events such as the time, the result level and how many links were found, never the
+text, the links, the websites or your IP address.</p>
+
+<h2>What is sent to other services</h2>
+<ul>
+  <li><strong>Anthropic (Claude):</strong> the text you paste, so the AI model can look for phishing
+  tricks. Before sending, we replace any username or password written inside a link with
+  &ldquo;[hidden]&rdquo;. Anthropic handles it under its
+  <a href="https://www.anthropic.com/legal/privacy" rel="noopener">privacy policy</a>.</li>
+  <li><strong>Google Web Risk:</strong> the links found in your text, to check them against Google's
+  list of known unsafe sites. Google doesn't visit the links.</li>
+  <li><strong>Domain registries (RDAP):</strong> the website name of each link, to find out when it was
+  registered.</li>
+  {% if urlscan_enabled %}
+  <li><strong>urlscan.io:</strong> the links found in your text, to search its earlier scan results.
+  urlscan.io visits a link only if you tick the box on the form. Our scans are always private.</li>
+  {% endif %}
+  <li><strong>Cloudflare Turnstile:</strong> checks that you're a person, not a bot. Cloudflare doesn't
+  see what you paste.</li>
+</ul>
+<p>We never open the links you submit ourselves.</p>
+
+<h2>Abuse protection</h2>
+<p>To stop abuse, we count checks per visitor. We don't store your IP address. We store a one-way
+code made from it with a secret key that changes every day, so it can't be traced back to you or
+linked across days. These counters delete themselves automatically, normally within 48 hours.</p>
+
+<h2>Results can be wrong</h2>
+<p>{{ w.DISCLAIMER }}</p>
+
+<p><a href="/">Back to the checker</a></p>
+{% endblock %}

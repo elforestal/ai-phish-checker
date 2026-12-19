@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Result{% endblock %}
+{% block content %}
+{% set heading, summary = w.RISK_TEXT[result.risk_level] %}
+
+{% if result.placeholder %}
+<p class="banner">Development version: analysis isn't connected yet. This is not a real result.</p>
+{% endif %}
+
+<section class="verdict verdict-{{ result.risk_level.value }}">
+  <h1>{{ heading }}</h1>
+  <p>{{ summary }}</p>
+</section>
+
+{% if result.reasons %}
+<section>
+  <h2>Why</h2>
+  <ul>{% for reason in result.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<section>
+  <h2>Links we found</h2>
+  {% if extraction.links %}
+  <table class="links">
+    <thead><tr><th scope="col">ID</th><th scope="col">Link (shown safely, not clickable)</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+    {% for link in extraction.links %}
+      <tr>
+        <td>{{ link.link_id }}</td>
+        <td><code>{{ link.display }}</code></td>
+        <td>
+          <ul class="notes">
+          {% if link.had_userinfo %}
+            {% if link.disguised_as and link.disguised_as != "[hidden]" %}
+            <li>Disguised as {{ link.disguised_as|defang }}. It really goes to {{ link.host|defang }}.</li>
+            {% else %}
+            <li>Has hidden text before the site name ([hidden]). It really goes to {{ link.host|defang }}.</li>
+            {% endif %}
+          {% endif %}
+          {% if link.is_idn %}<li>Uses international characters. It displays as {{ link.host_unicode|defang }}, which can imitate another site's name.</li>{% endif %}
+          {% if link.is_ip %}<li>Uses a bare IP address instead of a site name.</li>{% endif %}
+          {% if link.scheme_added %}<li>Written without https://; we assumed it.</li>{% endif %}
+          </ul>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>We didn't find any links. The message itself can still be a phishing attempt.</p>
+  {% endif %}
+  {% if extraction.extra_links_ignored %}
+  <p class="note">We checked the first {{ extraction.links|length }} links. {{ extraction.extra_links_ignored }} more weren't checked.</p>
+  {% endif %}
+</section>
+
+{% if result.evidence %}
+<section>
+  <h2>Evidence</h2>
+  <ul class="evidence">
+  {% for item in result.evidence %}
+    <li><span class="tag">{{ item.link_id }}</span> {{ item.finding }}</li>
+  {% endfor %}
+  </ul>
+  {% if result.has_web_risk_evidence %}
+  <p class="advisory"><strong>{{ w.GOOGLE_ADVISORY_CREDIT }}</strong> {{ w.GOOGLE_ADVISORY }}</p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if result.checks_incomplete %}
+<section class="incomplete">
+  <h2>Checks we couldn't finish</h2>
+  <ul>{% for item in result.checks_incomplete %}<li>{{ item }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<section>
+  <h2>What to do next</h2>
+  <ul>
+  {% for step in result.next_steps %}<li>{{ step }}</li>{% endfor %}
+  {% for step in w.GENERAL_ADVICE %}<li>{{ step }}</li>{% endfor %}
+  </ul>
+</section>
+
+<p><a href="/">Check something else</a></p>
+{% endblock %}

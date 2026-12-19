@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Check a link or message{% endblock %}
+{% block content %}
+<h1>Is this link or message a phishing attempt?</h1>
+<p class="lead">Paste a suspicious link, text message or email. We check the links against
+known-threat lists and look for common phishing tricks, then tell you what we found and what to do next.</p>
+
+<form method="post" action="/check" class="check-form">
+  <label for="message">Link or message</label>
+  <textarea id="message" name="message" rows="12" maxlength="{{ max_input_bytes }}" required
+            placeholder="Paste the link or the full message here"></textarea>
+  <p class="hint">Up to {{ max_input_kb }} KB. Leave out passwords and personal details you don't need to share.
+  We don't store what you paste.</p>
+
+  {% if urlscan_enabled %}
+  <div class="opt-in">
+    <input type="checkbox" id="allow_live_scan" name="allow_live_scan" value="yes">
+    <label for="allow_live_scan">{{ w.LIVE_SCAN_EXPLANATION }}</label>
+  </div>
+  {% endif %}
+
+  {# Stage 5: Cloudflare Turnstile widget goes here. #}
+
+  <button type="submit">Check it</button>
+</form>
+
+<section class="info">
+  <h2>What happens when you check</h2>
+  <ul>
+    <li>Links are found in your text and looked up in Google's list of known unsafe sites. We never open them ourselves.</li>
+    <li>We look up how long ago each website's domain was registered. Brand-new domains are a common phishing sign.</li>
+    <li>An AI model (Claude, by Anthropic) reads the message for phishing tricks and explains the result.</li>
+  </ul>
+  <p><a href="/privacy">What gets sent where</a></p>
+</section>
+{% endblock %}

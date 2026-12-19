@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>{% block title %}{{ w.PRODUCT }}{% endblock %} | {{ w.OWNER }}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="/">{{ w.PRODUCT }}</a>
+  <span class="owner">by {{ w.OWNER }}</span>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer class="site">
+  <p class="disclaimer">{{ w.DISCLAIMER }}</p>
+  <p><a href="/privacy">Privacy notice</a> &middot; <a href="https://forestalsecurity.com/" rel="noopener">forestalsecurity.com</a></p>
+</footer>
+</body>
+</html>
