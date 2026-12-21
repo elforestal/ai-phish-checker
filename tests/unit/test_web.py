@@ -3,6 +3,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from app.analyzer import PlaceholderAnalyzer
 from app.main import create_app
 from app.result import CheckResult, Evidence, RiskLevel
 from app.security import CSP
@@ -66,15 +67,17 @@ def test_healthz(client):
 
 
 def test_hsts_only_in_production():
-    settings = make_settings(app_env="production", counter_store="firestore", trusted_proxy_hops=1)
+    settings = make_settings(app_env="production", counter_store="firestore", trusted_proxy_hops=1,
+                             anthropic_api_key="fake-anthropic-key", web_risk_api_key="fake-web-risk-key")
     r = TestClient(create_app(settings, analyzer=StubAnalyzer())).get("/")
     assert_security_headers(r, production=True)
 
 
 def test_placeholder_refuses_production():
-    settings = make_settings(app_env="production", counter_store="firestore", trusted_proxy_hops=1)
+    settings = make_settings(app_env="production", counter_store="firestore", trusted_proxy_hops=1,
+                             anthropic_api_key="fake-anthropic-key", web_risk_api_key="fake-web-risk-key")
     with pytest.raises(RuntimeError):
-        create_app(settings)
+        PlaceholderAnalyzer(settings)
 
 
 # --- the check flow (placeholder analyzer) ---

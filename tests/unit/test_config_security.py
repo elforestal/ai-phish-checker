@@ -7,7 +7,8 @@ from app.config import load_settings
 from app.security import client_ip
 from tests.unit.conftest import make_settings
 
-PROD = dict(app_env="production", counter_store="firestore", trusted_proxy_hops=1)
+PROD = dict(app_env="production", counter_store="firestore", trusted_proxy_hops=1,
+            anthropic_api_key="fake-anthropic-key", web_risk_api_key="fake-web-risk-key")
 
 
 # --- settings ---
@@ -31,6 +32,13 @@ def test_production_requires_firestore_and_proxy_hops():
         make_settings(**{**PROD, "trusted_proxy_hops": 0})
 
 
+def test_production_requires_api_keys():
+    with pytest.raises(ValidationError, match="ANTHROPIC_API_KEY"):
+        make_settings(**{**PROD, "anthropic_api_key": ""})
+    with pytest.raises(ValidationError, match="WEB_RISK_API_KEY"):
+        make_settings(**{**PROD, "web_risk_api_key": ""})
+
+
 def test_local_allows_output_checks_off_for_tests():
     assert make_settings(output_checks_enabled=False).output_checks_enabled is False
 
@@ -41,7 +49,8 @@ def test_secrets_hidden_in_repr():
     assert s.anthropic_api_key.get_secret_value() == "sk-canary-123"
 
 
-_ENV_VARS = ["APP_ENV", "CLAUDE_MODEL", "COUNTER_STORE", "TRUSTED_PROXY_HOPS", "OUTPUT_CHECKS_ENABLED"]
+_ENV_VARS = ["APP_ENV", "CLAUDE_MODEL", "COUNTER_STORE", "TRUSTED_PROXY_HOPS", "OUTPUT_CHECKS_ENABLED",
+             "ANTHROPIC_API_KEY", "WEB_RISK_API_KEY"]
 
 
 def test_dotenv_read_locally(tmp_path, monkeypatch):
@@ -61,6 +70,8 @@ def test_dotenv_ignored_in_production(tmp_path, monkeypatch):
     monkeypatch.setenv("APP_ENV", "production")
     monkeypatch.setenv("COUNTER_STORE", "firestore")
     monkeypatch.setenv("TRUSTED_PROXY_HOPS", "1")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "fake-anthropic-key")
+    monkeypatch.setenv("WEB_RISK_API_KEY", "fake-web-risk-key")
     s = load_settings()
     assert s.claude_model == "claude-haiku-5-5"
     assert s.output_checks_enabled is True

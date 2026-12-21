@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import secrets
 import time
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -45,13 +46,30 @@ def _templates(settings: Settings) -> Jinja2Templates:
     return Jinja2Templates(env=env)
 
 
+def _default_analyzer(settings: Settings) -> Analyzer:
+    """The Claude agent when an Anthropic key is set; otherwise (local only) the
+    placeholder, which says plainly that no analysis ran."""
+    if settings.anthropic_api_key.get_secret_value():
+        from app.agent import ClaudeAnalyzer
+
+        return ClaudeAnalyzer(settings)
+    return PlaceholderAnalyzer(settings)
+
+
 def create_app(settings: Settings | None = None, analyzer: Analyzer | None = None) -> FastAPI:
     settings = settings or load_settings()
     setup_logging()
-    analyzer = analyzer or PlaceholderAnalyzer(settings)
+    analyzer = analyzer or _default_analyzer(settings)
     templates = _templates(settings)
 
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        yield
+        close = getattr(analyzer, "aclose", None)
+        if close is not None:
+            await close()
+
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.mount("/static", StaticFiles(directory=_HERE / "static"), name="static")
 
     def error_page(request: Request, status: int, title: str, text: str) -> HTMLResponse:

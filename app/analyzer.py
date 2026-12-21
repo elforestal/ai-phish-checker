@@ -1,7 +1,8 @@
 """The analysis step, behind a small interface.
 
-Stage 2 uses PlaceholderAnalyzer, which reports honestly that no analysis ran.
-Stage 4 replaces it with the Claude agent.
+The real analyzer is the Claude agent (app/agent.py). PlaceholderAnalyzer is
+used locally when no ANTHROPIC_API_KEY is set, and reports honestly that no
+analysis ran.
 """
 
 from __future__ import annotations

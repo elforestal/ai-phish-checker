@@ -38,6 +38,11 @@ ALLOWED_FIELDS = frozenset(
         "checks_incomplete",
         "placeholder",
         "tool",
+        "tool_calls",
+        "model_calls",
+        "input_tokens",
+        "output_tokens",
+        "cost_usd",
     }
 )
 _SAFE_STR = re.compile(r"[A-Za-z0-9_/\-]{0,64}")

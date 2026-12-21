@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     # Claude agent
     anthropic_api_key: SecretStr = SecretStr("")
     claude_model: str = "claude-haiku-5-5"
+    # How much the model thinks (Haiku 5.5 default is medium). xhigh/max not offered.
+    claude_effort: Literal["low", "medium", "high"] = "medium"
     price_input_per_mtok: float = Field(0.10, ge=0)
     price_output_per_mtok: float = Field(0.50, ge=0)
 
@@ -66,6 +68,10 @@ class Settings(BaseSettings):
             problems.append("COUNTER_STORE must be firestore in production")
         if self.trusted_proxy_hops < 1:
             problems.append("TRUSTED_PROXY_HOPS must be at least 1 in production")
+        if not self.anthropic_api_key.get_secret_value():
+            problems.append("ANTHROPIC_API_KEY must be set in production")
+        if not self.web_risk_api_key.get_secret_value():
+            problems.append("WEB_RISK_API_KEY must be set in production")
         if problems:
             raise ValueError("; ".join(problems))
         return self
