@@ -815,6 +815,10 @@ protobuf==7.37.1 \
     #   googleapis-common-protos
     #   grpcio-status
     #   proto-plus
+publicsuffixlist==1.1.2.20261220 \
+    --hash=sha256:abe4a63bd99750e2177c05a00735acec5a3db1e23b3dfaa3b414e05b75af7e6e \
+    --hash=sha256:e2ec84bb6e98e939e339cce835a52ec8adb9f1ecd8281dd12e5268df71563555
+    # via -r requirements.in
 pyasn1==0.6.5 \
     --hash=sha256:4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587 \
     --hash=sha256:6b11616a6bcf3a40e635f082bb232fa57b5e0dd7f517bd7ddd69ec3794508a47

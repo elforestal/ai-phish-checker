@@ -37,6 +37,7 @@ ALLOWED_FIELDS = frozenset(
         "reason",
         "checks_incomplete",
         "placeholder",
+        "tool",
     }
 )
 _SAFE_STR = re.compile(r"[A-Za-z0-9_/\-]{0,64}")

@@ -18,6 +18,11 @@ python-multipart
 # Outbound HTTP to Web Risk, RDAP, urlscan.io, Turnstile
 httpx
 
+# Public suffix list bundled in the package (never downloaded at runtime);
+# used to find the registered domain for RDAP. Pinned: the version date is the
+# list's snapshot date, so upgrading the pin is how the list gets updated.
+publicsuffixlist==1.1.2.20261220
+
 # Settings from environment variables (.env locally)
 pydantic-settings
 
