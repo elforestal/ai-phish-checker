@@ -17,6 +17,7 @@ def assert_security_headers(response, production=False):
     assert h["content-security-policy"] == CSP
     assert "frame-ancestors 'none'" in CSP and "default-src 'none'" in CSP
     assert "'unsafe-inline'" not in CSP
+    assert "cloudflare" not in CSP  # no third-party origins until Stage 5 adds Turnstile
     assert h["x-content-type-options"] == "nosniff"
     assert h["x-frame-options"] == "DENY"
     assert h["referrer-policy"] == "no-referrer"
@@ -36,14 +37,23 @@ def test_home_page(client):
     assert_security_headers(r)
 
 
-def test_privacy_page_covers_providers_and_counters(client):
+def test_privacy_page_covers_active_providers_only(client):
     r = client.get("/privacy")
     assert r.status_code == 200
-    for words in ["Anthropic", "Google Web Risk", "RDAP", "Cloudflare Turnstile",
-                  "one-way", "changes every day", "within 48 hours", "don't store"]:
+    for words in ["Anthropic", "Google Web Risk", "RDAP", "don't store"]:
         assert words in r.text
+    # Not built yet (Stage 5), so not described.
+    for words in ["Turnstile", "per visitor", "one-way", "48 hours"]:
+        assert words not in r.text
     assert "urlscan.io" not in r.text  # disabled by default
     assert_security_headers(r)
+
+
+def test_privacy_page_describes_abuse_controls_once_active(monkeypatch):
+    monkeypatch.setattr("app.config.ABUSE_CONTROLS_ACTIVE", True)
+    r = TestClient(create_app(make_settings(), analyzer=StubAnalyzer())).get("/privacy")
+    for words in ["Cloudflare Turnstile", "one-way", "changes every day", "within 48 hours"]:
+        assert words in r.text
 
 
 def test_no_inline_script_or_style(client):

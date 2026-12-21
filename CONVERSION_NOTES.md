@@ -1,6 +1,6 @@
 # Conversion notes: n8n template → AI Phish Checker
 
-Source: n8n Team workflow template #1992, "Phishing analysis: URLScan.io and VirusTotal" (`workflow.json`, read as reference data only).
+Source: n8n Team workflow template #1992, ["Phishing analysis - URLScan.io and VirusTotal"](https://n8n.io/workflows/1992-phishing-analysis-urlscanio-and-virustotal/). Its exported file was read as reference data only and is not included in this repository.
 
 AI Phish Checker replaces that inbox automation with a public web page. A visitor pastes a link or message and gets a risk level, the evidence, and next steps.
 

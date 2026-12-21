@@ -14,6 +14,12 @@ from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+# True only once Stage 5 has built Cloudflare Turnstile and the per-visitor
+# counters. A code constant, not a setting, so the privacy page can't be made to
+# describe protections that don't exist.
+ABUSE_CONTROLS_ACTIVE = False
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=None, extra="ignore", case_sensitive=False)
 

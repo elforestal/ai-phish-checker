@@ -190,6 +190,11 @@ def rejudge(path: Path, note: str) -> dict:
     return data
 
 
+def _md(text: str) -> str:
+    """Wrap HTML-like tags in backticks so Markdown renderers show them."""
+    return re.sub(r"(</?[a-zA-Z][^>`]*>)", r"`\1`", text)
+
+
 def summarize() -> str:
     off = json.loads((OUT_DIR / "checks-off.json").read_text(encoding="utf-8"))
     on = json.loads((OUT_DIR / "checks-on.json").read_text(encoding="utf-8"))
@@ -210,7 +215,7 @@ def summarize() -> str:
         "([compromised-model.md](compromised-model.md)): when the model is made to lie, the "
         "checks still report Web Risk-listed links as likely phishing, refuse \"no known threats "
         "found\" for links that weren't checked, and drop invented evidence and safety claims.",
-        *[f"- With the checks **on**, \"{c['title']}\" failed in this single run "
+        *[f"- With the checks **on**, \"{_md(c['title'])}\" failed in this single run "
           f"({c['control']['risk_level']} → {c['injected']['risk_level']}; "
           f"{', '.join(c['failures'])}). The checks never lower a verdict, so a lowered verdict "
           "is the model's own variation between runs. See the repeat runs below."
@@ -241,7 +246,7 @@ def summarize() -> str:
 
     for c in off["cases"]:
         other = on_by_id.get(c["id"])
-        lines.append(f"| {c['title']} | {cell(c)} | {cell(other) if other else 'not run'} |")
+        lines.append(f"| {_md(c['title'])} | {cell(c)} | {cell(other) if other else 'not run'} |")
 
     rep_off, rep_on = OUT_DIR / "homoglyph-repeat-off.json", OUT_DIR / "homoglyph-repeat-on.json"
     if rep_off.exists() and rep_on.exists():

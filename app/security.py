@@ -9,13 +9,12 @@ import ipaddress
 
 from app.logs import log_event
 
-_TURNSTILE = "https://challenges.cloudflare.com"
-
+# Stage 5 adds Cloudflare Turnstile: then allow https://challenges.cloudflare.com
+# in script-src and frame-src. Until then no third-party origin is allowed.
 CSP = "; ".join(
     [
         "default-src 'none'",
-        f"script-src 'self' {_TURNSTILE}",
-        f"frame-src {_TURNSTILE}",
+        "script-src 'self'",
         "style-src 'self'",
         "img-src 'self'",
         "form-action 'self'",

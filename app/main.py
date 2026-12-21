@@ -18,7 +18,7 @@ from fastapi.templating import Jinja2Templates
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app import wording
+from app import config, wording
 from app.analyzer import Analyzer, PlaceholderAnalyzer
 from app.config import Settings, load_settings
 from app.extract import InputTooLarge, extract_links
@@ -40,6 +40,7 @@ def _templates(settings: Settings) -> Jinja2Templates:
         w=wording,
         RiskLevel=RiskLevel,
         urlscan_enabled=settings.urlscan_enabled,
+        abuse_controls_active=config.ABUSE_CONTROLS_ACTIVE,
         max_input_kb=settings.max_input_bytes // 1024,
         max_input_bytes=settings.max_input_bytes,
     )

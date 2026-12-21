@@ -186,7 +186,9 @@ def _what_changed(review: dict) -> str:
 
 
 def _bullets(items: list[str]) -> list[str]:
-    return [f"  - {i}" for i in items] or ["  - (none)"]
+    # Inline code: the model's text can contain Markdown links and tags, which a
+    # renderer would otherwise turn into live links or hide.
+    return [f"  - `{i.replace('`', chr(39))}`" for i in items] or ["  - (none)"]
 
 
 def write_report(rows: list[dict]) -> str:

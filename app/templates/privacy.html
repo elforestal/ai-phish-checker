@@ -23,15 +23,19 @@ text, the links, the websites or your IP address.</p>
   <li><strong>urlscan.io:</strong> the links found in your text, to search its earlier scan results.
   urlscan.io visits a link only if you tick the box on the form. Our scans are always private.</li>
   {% endif %}
+  {% if abuse_controls_active %}
   <li><strong>Cloudflare Turnstile:</strong> checks that you're a person, not a bot. Cloudflare doesn't
   see what you paste.</li>
+  {% endif %}
 </ul>
 <p>We never open the links you submit ourselves.</p>
 
+{% if abuse_controls_active %}
 <h2>Abuse protection</h2>
 <p>To stop abuse, we count checks per visitor. We don't store your IP address. We store a one-way
 code made from it with a secret key that changes every day, so it can't be traced back to you or
 linked across days. These counters delete themselves automatically, normally within 48 hours.</p>
+{% endif %}
 
 <h2>Results can be wrong</h2>
 <p>{{ w.DISCLAIMER }}</p>
