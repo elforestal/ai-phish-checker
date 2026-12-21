@@ -11,7 +11,7 @@ harmless.
 > caps yet**. Those are planned (see [docs/PLAN.md](docs/PLAN.md), Stage 5) and must exist
 > before any public launch.
 
-Built by Forestal Security. Built with AI coding tools (Claude Code).
+Built by Edith Forestal. Built with AI coding tools (Claude Code).
 
 ## How it works
 
